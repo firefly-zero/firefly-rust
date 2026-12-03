@@ -112,7 +112,6 @@ mod tests {
     use super::*;
 
     #[test]
-    #[expect(clippy::float_cmp)]
     fn test_sqrt() {
         assert_eq!(sqrt(4.), 2.);
         assert_eq!(sqrt(9.), 3.125);

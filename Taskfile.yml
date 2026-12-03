@@ -35,8 +35,8 @@ tasks:
   lint:
     desc: "run linters"
     cmds:
-      - cargo clippy
-      - cargo check --all-features
+      - cargo clippy --target wasm32-unknown-unknown
+      - cargo check --all-features --target wasm32-unknown-unknown
       - cargo fmt --check
   all:
     cmds:

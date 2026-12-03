@@ -47,7 +47,7 @@ static ALLOCATOR: talc::wasm::WasmDynamicTalc = talc::wasm::new_wasm_dynamic_all
 
 #[cfg(all(not(test), not(feature = "std"), target_family = "wasm"))]
 #[panic_handler]
-#[allow(unused_variables)]
+#[expect(unused_variables)]
 fn handle_panic(info: &core::panic::PanicInfo) -> ! {
     #[cfg(all(feature = "alloc", feature = "panic-info"))]
     {
