@@ -21,6 +21,7 @@ cargo add firefly_rust
 * `panic-info`: if app panics, show panic info (message, file name, line number). Very useful for debugging but significantly increases the binary size.
 * `firefly-toml`: use [firefly-toml](https://github.com/firefly-zero/firefly-toml) macro. Activating the feature will provide static access to boards, badges, cheats, and other data from `firefly.tom` via `firefly_rust::toml` module.
 * `nalgebra`: can be activated if you use [nalgebra](https://github.com/dimforge/nalgebra). Enables type conversion to and from nalgebra vectors.
+* `mint`: can be activated if you use [mint](https://github.com/kvark/mint). Enables type conversion to and from mint vectors.
 
 ## License
 
