@@ -32,6 +32,26 @@ pub fn set_color(c: Color, v: RGB) {
     }
 }
 
+/// Replace a color on the screen/canvas with another color.
+///
+/// Only affects pixels currently present on the screen.
+/// Does not affect future drawing operations or the color palette.
+pub fn replace_color(old: Color, new: Color) {
+    unsafe {
+        b::replace_color(old.into(), new.into());
+    }
+}
+
+/// Swap two colors on the screen/canvas.
+///
+/// Only affects pixels currently present on the screen.
+/// Does not affect future drawing operations or the color palette.
+pub fn swap_colors(c1: Color, c2: Color) {
+    unsafe {
+        b::swap_colors(c1.into(), c2.into());
+    }
+}
+
 /// Set a single point (1 pixel if scaling is 1) on the frame.
 pub fn draw_point(p: Point, c: Color) {
     unsafe {
