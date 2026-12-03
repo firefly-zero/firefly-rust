@@ -21,6 +21,7 @@ tasks:
     cmds:
       - rustup target add wasm32-unknown-unknown
       - cargo test --all-features --lib
+      - cargo test --no-default-features --lib
       - >
         cargo build
         --example   triangle
@@ -37,6 +38,7 @@ tasks:
     cmds:
       - cargo clippy --target wasm32-unknown-unknown
       - cargo check --all-features --target wasm32-unknown-unknown
+      - cargo check --no-default-features --target wasm32-unknown-unknown
       - cargo fmt --check
   all:
     cmds:

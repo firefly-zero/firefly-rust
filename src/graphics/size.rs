@@ -236,6 +236,16 @@ where
     }
 }
 
+#[cfg(feature = "nalgebra")]
+impl<N> From<Size> for nalgebra::Vector2<N>
+where
+    N: From<i32> + Copy,
+{
+    fn from(other: Size) -> Self {
+        Self::new(other.width.into(), other.height.into())
+    }
+}
+
 #[cfg(feature = "mint")]
 impl<N> From<mint::Vector2<N>> for Size
 where
@@ -284,6 +294,19 @@ where
         Self {
             width: other.x.into(),
             height: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<Size> for mint::Vector2<N>
+where
+    N: From<i32> + Copy,
+{
+    fn from(other: Size) -> Self {
+        Self {
+            x: other.width.into(),
+            y: other.height.into(),
         }
     }
 }
