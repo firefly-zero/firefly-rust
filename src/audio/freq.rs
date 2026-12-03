@@ -180,7 +180,6 @@ impl Freq {
     }
 
     #[must_use]
-    #[expect(clippy::cast_precision_loss)]
     pub fn midi(note: u8) -> Self {
         // https://inspiredacoustics.com/en/MIDI_note_numbers_and_center_frequencies
         // https://en.wikipedia.org/wiki/Musical_note#MIDI
@@ -204,7 +203,6 @@ impl Freq {
     }
 
     #[must_use]
-    #[expect(clippy::cast_precision_loss)]
     pub fn note(pitch: Pitch, octave: u8) -> Self {
         // https://github.com/crbulakites/hum/blob/master/src/hum_process/hum_math.rs
         // https://en.wikipedia.org/wiki/Musical_note#Pitch_frequency_in_hertz

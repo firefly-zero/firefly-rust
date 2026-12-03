@@ -37,7 +37,6 @@ pub fn cos(x: f32) -> f32 {
 #[must_use]
 pub fn floor(x: f32) -> f32 {
     // https://github.com/tarcieri/micromath/blob/main/src/float/floor.rs
-    #[expect(clippy::cast_precision_loss)]
     let mut res = (x as i32) as f32;
     if x < res {
         res -= 1.0;
@@ -94,7 +93,6 @@ pub(crate) fn atan2_norm(lhs: f32, rhs: f32) -> f32 {
     let uy_s = SIGN_MASK & y.to_bits();
 
     // Determine quadrant offset
-    #[expect(clippy::cast_precision_loss)]
     let q = ((!ux_s & uy_s) >> 29 | ux_s >> 30) as f32;
 
     // Calculate arctangent in the first quadrant

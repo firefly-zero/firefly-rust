@@ -12,9 +12,10 @@
 )]
 #![allow(clippy::wildcard_imports)]
 #![expect(
-    clippy::struct_excessive_bools,
     clippy::cast_possible_truncation,
-    clippy::iter_without_into_iter
+    clippy::cast_precision_loss,
+    clippy::iter_without_into_iter,
+    clippy::struct_excessive_bools
 )]
 
 pub mod audio;

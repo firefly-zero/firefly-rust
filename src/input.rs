@@ -62,7 +62,6 @@ impl Pad {
     #[must_use]
     pub fn radius(self) -> f32 {
         let r = self.x * self.x + self.y * self.y;
-        #[expect(clippy::cast_precision_loss)]
         math::sqrt(r as f32)
     }
 
@@ -74,7 +73,6 @@ impl Pad {
         if self.x == 0 && self.y == 0 {
             return Angle::ZERO;
         }
-        #[expect(clippy::cast_precision_loss)]
         let r = math::atan2(self.y as f32, self.x as f32);
         Angle::from_radians(r)
     }
