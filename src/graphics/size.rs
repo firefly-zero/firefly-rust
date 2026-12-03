@@ -1,7 +1,5 @@
 use super::Point;
 use core::ops::*;
-#[cfg(feature = "nalgebra")]
-use nalgebra::{Vector2, base::Scalar};
 
 /// The screen width in pixels.
 pub const WIDTH: i32 = 240;
@@ -213,11 +211,11 @@ impl From<&Size> for (i32, i32) {
 }
 
 #[cfg(feature = "nalgebra")]
-impl<N> From<Vector2<N>> for Size
+impl<N> From<nalgebra::Vector2<N>> for Size
 where
-    N: Into<i32> + Scalar + Copy,
+    N: Into<i32> + nalgebra::Scalar + Copy,
 {
-    fn from(other: Vector2<N>) -> Self {
+    fn from(other: nalgebra::Vector2<N>) -> Self {
         Self {
             width: other[0].into(),
             height: other[1].into(),
@@ -226,14 +224,66 @@ where
 }
 
 #[cfg(feature = "nalgebra")]
-impl<N> From<&Vector2<N>> for Size
+impl<N> From<&nalgebra::Vector2<N>> for Size
 where
-    N: Into<i32> + Scalar + Copy,
+    N: Into<i32> + nalgebra::Scalar + Copy,
 {
-    fn from(other: &Vector2<N>) -> Self {
+    fn from(other: &nalgebra::Vector2<N>) -> Self {
         Self {
             width: other[0].into(),
             height: other[1].into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<mint::Vector2<N>> for Size
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: mint::Vector2<N>) -> Self {
+        Self {
+            width: other.x.into(),
+            height: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<&mint::Vector2<N>> for Size
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: &mint::Vector2<N>) -> Self {
+        Self {
+            width: other.x.into(),
+            height: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<mint::Point2<N>> for Size
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: mint::Point2<N>) -> Self {
+        Self {
+            width: other.x.into(),
+            height: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<&mint::Point2<N>> for Size
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: &mint::Point2<N>) -> Self {
+        Self {
+            width: other.x.into(),
+            height: other.y.into(),
         }
     }
 }
