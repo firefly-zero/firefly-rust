@@ -1,8 +1,6 @@
 use super::*;
 use core::num::TryFromIntError;
 use core::ops::*;
-#[cfg(feature = "nalgebra")]
-use nalgebra::{Vector2, base::Scalar};
 
 /// A point on the screen.
 ///
@@ -296,11 +294,11 @@ impl TryFrom<&[u32; 2]> for Point {
 }
 
 #[cfg(feature = "nalgebra")]
-impl<N> From<Vector2<N>> for Point
+impl<N> From<nalgebra::Vector2<N>> for Point
 where
-    N: Into<i32> + Scalar + Copy,
+    N: Into<i32> + nalgebra::Scalar + Copy,
 {
-    fn from(other: Vector2<N>) -> Self {
+    fn from(other: nalgebra::Vector2<N>) -> Self {
         Self {
             x: other[0].into(),
             y: other[1].into(),
@@ -309,14 +307,102 @@ where
 }
 
 #[cfg(feature = "nalgebra")]
-impl<N> From<&Vector2<N>> for Point
+impl<N> From<&nalgebra::Vector2<N>> for Point
 where
-    N: Into<i32> + Scalar + Copy,
+    N: Into<i32> + nalgebra::Scalar + Copy,
 {
-    fn from(other: &Vector2<N>) -> Self {
+    fn from(other: &nalgebra::Vector2<N>) -> Self {
         Self {
             x: other[0].into(),
             y: other[1].into(),
+        }
+    }
+}
+
+#[cfg(feature = "nalgebra")]
+impl<N> From<Point> for nalgebra::Vector2<N>
+where
+    N: From<i32> + Copy,
+{
+    fn from(other: Point) -> Self {
+        Self::new(other.x.into(), other.y.into())
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<mint::Vector2<N>> for Point
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: mint::Vector2<N>) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<Point> for mint::Vector2<N>
+where
+    N: From<i32> + Copy,
+{
+    fn from(other: Point) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<&mint::Vector2<N>> for Point
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: &mint::Vector2<N>) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<mint::Point2<N>> for Point
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: mint::Point2<N>) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<&mint::Point2<N>> for Point
+where
+    N: Into<i32> + Copy,
+{
+    fn from(other: &mint::Point2<N>) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
+        }
+    }
+}
+
+#[cfg(feature = "mint")]
+impl<N> From<Point> for mint::Point2<N>
+where
+    N: From<i32> + Copy,
+{
+    fn from(other: Point) -> Self {
+        Self {
+            x: other.x.into(),
+            y: other.y.into(),
         }
     }
 }

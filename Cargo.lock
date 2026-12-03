@@ -34,6 +34,7 @@ name = "firefly-rust"
 version = "0.17.1"
 dependencies = [
  "firefly-toml",
+ "mint",
  "nalgebra",
  "talc",
 ]
@@ -72,6 +73,12 @@ checksum = "224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965"
 dependencies = [
  "scopeguard",
 ]
+
+[[package]]
+name = "mint"
+version = "0.5.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e53debba6bda7a793e5f99b8dacf19e626084f525f7829104ba9898f367d85ff"
 
 [[package]]
 name = "nalgebra"
