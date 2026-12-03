@@ -272,25 +272,27 @@ impl From<Option<DPad4>> for DPad4 {
 pub struct Buttons {
     /// South. The bottom button, like A on the X-Box controller.
     ///
-    /// Typically used for confirmation, main action, jump, etc.
+    /// Typically used for jump, crawl.
     pub s: bool,
 
     /// East. The right button, like B on the X-Box controller.
     ///
-    /// Typically used for cancellation, going to previous screen, etc.
+    /// Typically used for attack, accept, ok, select, interact, next list item.
     pub e: bool,
 
     /// West. The left button, like X on the X-Box controller.
     ///
-    /// Typically used for attack.
+    /// Typically used for cancel, back, exit, previous list item.
     pub w: bool,
 
     /// North. The top button, like Y on the X-Box controller.
     ///
-    /// Typically used for a secondary action, like charged attack.
+    /// Typically used for alt attack, open inventory, open map, open in-game menu.
     pub n: bool,
 
     /// The menu button, almost always handled by the runtime.
+    ///
+    /// Must not be used in non-system apps.
     pub menu: bool,
 }
 
