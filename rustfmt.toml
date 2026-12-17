@@ -1,10 +1,10 @@
 newline_style = "Unix"
 use_field_init_shorthand = true
 force_explicit_abi = true
+hex_literal_case = "Lower"
 
 ## Uncomment when stabilized:
 # group_imports = "One"
-# hex_literal_case = "Lower"
 # imports_granularity = "Module"
 # normalize_comments = true
 # normalize_doc_attributes = true

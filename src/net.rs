@@ -32,7 +32,7 @@ pub struct Peer(pub(crate) u8);
 /// Used for reading and writing state of a device: input, stash, scores, etc.
 impl Peer {
     /// A combination of all connected peers.
-    pub const COMBINED: Self = Peer(0xFF);
+    pub const COMBINED: Self = Peer(0xff);
 }
 
 impl Default for Peer {

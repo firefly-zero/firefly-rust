@@ -86,11 +86,4 @@ pub trait Font {
         let raw = unsafe { self.as_bytes() };
         raw[3]
     }
-
-    /// Offset from the top of the glyph bounding box to the baseline.
-    #[must_use]
-    fn baseline(&self) -> u8 {
-        let raw = unsafe { self.as_bytes() };
-        raw[4]
-    }
 }
